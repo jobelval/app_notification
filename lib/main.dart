@@ -14,7 +14,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Notification Demo',
+      title: 'App_Notification',
       theme: ThemeData(primarySwatch: Colors.blue),
       home: const NotificationDemo(),
       debugShowCheckedModeBanner: false,
@@ -64,23 +64,23 @@ class _NotificationDemoState extends State<NotificationDemo> {
 
   // 1. Notifikasyon imedya
   Future<void> _showImmediateNotification() async {
-    print('🔔 Ap eseye voye notifikasyon imedya...');
+    print(' N Ap eseye voye notifikasyon konnya ');
     try {
       const android = AndroidNotificationDetails(
         'immediate_channel',
         'Notifikasyon Imedya',
-        channelDescription: 'Notifikasyon ki parèt tousuit',
+        channelDescription: 'Notifikasyon an ap parèt tousuit san pran tan !!!',
         importance: Importance.high,
         priority: Priority.high,
       );
       await _notifications.show(
         0,
-        '🔔 Notifikasyon Imedya',
+        'Notifikasyon parèt konnya ',
         'Sa a se yon notifikasyon ki parèt tousuit!',
         const NotificationDetails(
             android: android, iOS: DarwinNotificationDetails()),
       );
-      print('✅ Notifikasyon voye!');
+      print('Notifikasyon voye!');
     } catch (e) {
       print('❌ Erè: $e');
     }
@@ -91,7 +91,7 @@ class _NotificationDemoState extends State<NotificationDemo> {
     await _notifications.zonedSchedule(
       1,
       '⏰ Notifikasyon Pwograme',
-      'Mesaj sa a te pwograme pou 5 segonn!',
+      'Mesaj sa a te pwograme pou 5 segond !!!',
       tz.TZDateTime.now(tz.local).add(const Duration(seconds: 5)),
       const NotificationDetails(
         android: AndroidNotificationDetails(
@@ -107,7 +107,7 @@ class _NotificationDemoState extends State<NotificationDemo> {
           UILocalNotificationDateInterpretation.absoluteTime,
     );
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Notifikasyon ap parèt nan 5 segonn!')),
+      const SnackBar(content: Text('Notifikasyon ap parèt nan 5 segond !!!')),
     );
   }
 
@@ -115,21 +115,21 @@ class _NotificationDemoState extends State<NotificationDemo> {
   Future<void> _showRepeatingNotification() async {
     const android = AndroidNotificationDetails(
       'repeating_channel',
-      'Notifikasyon ki Repete',
-      channelDescription: 'Notifikasyon ki repete chak minit',
+      'Notifikasyon k ap Repete',
+      channelDescription: 'Notifikasyon k ap repete chak minit',
       importance: Importance.high,
     );
     await _notifications.periodicallyShow(
       2,
-      '🔁 Notifikasyon ki Repete',
-      'Mesaj sa a repete chak minit',
+      '🔁 Notifikasyon sa ap Repete',
+      'Mesaj sa a ap repete chak yon minit',
       RepeatInterval.everyMinute,
       const NotificationDetails(
           android: android, iOS: DarwinNotificationDetails()),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Notifikasyon ap repete chak minit!')),
+      const SnackBar(content: Text('Notifikasyon ap repete chak yon minit!')),
     );
   }
 
@@ -162,8 +162,8 @@ class _NotificationDemoState extends State<NotificationDemo> {
   Future<void> _showImageNotification() async {
     const android = AndroidNotificationDetails(
       'image_channel',
-      'Notifikasyon Imaj',
-      channelDescription: 'Notifikasyon ki gen yon imaj',
+      'Notifikasyon ak Imaj',
+      channelDescription: 'Notifikasyon sa genyen yon imaj',
       importance: Importance.high,
       styleInformation: BigPictureStyleInformation(
         DrawableResourceAndroidBitmap('@mipmap/ic_launcher'),
@@ -175,7 +175,7 @@ class _NotificationDemoState extends State<NotificationDemo> {
     await _notifications.show(
       4,
       '🖼️ Notifikasyon ak Imaj',
-      'Sa a gen yon imaj anndan!',
+      'Sa a genyen yon imaj anndan l !!!',
       const NotificationDetails(
           android: android, iOS: DarwinNotificationDetails()),
     );
@@ -185,7 +185,7 @@ class _NotificationDemoState extends State<NotificationDemo> {
   Future<void> _cancelAll() async {
     await _notifications.cancelAll();
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Tout notifikasyon yo kansele')),
+      const SnackBar(content: Text('Tout notifikasyon yo anile')),
     );
   }
 
@@ -194,7 +194,7 @@ class _NotificationDemoState extends State<NotificationDemo> {
     return Scaffold(
       backgroundColor: Colors.grey[100],
       appBar: AppBar(
-        title: const Text('Notification Demo',
+        title: const Text('App_Notification',
             style: TextStyle(fontWeight: FontWeight.bold)),
         centerTitle: true,
         elevation: 0,
@@ -205,43 +205,43 @@ class _NotificationDemoState extends State<NotificationDemo> {
           children: [
             _buildButton(
               icon: Icons.notifications_active,
-              title: 'Immediate Notification',
-              subtitle: 'Parèt tousuit san deley',
+              title: 'Notifikasion Imedyat',
+              subtitle: 'Parèt tousuit san pran tan ! ',
               onPressed: _showImmediateNotification,
             ),
             const SizedBox(height: 16),
             _buildButton(
               icon: Icons.schedule,
-              title: 'Scheduled Notification',
-              subtitle: 'Pwograme pou 5 segonn',
+              title: 'Notifikasion Pwograme',
+              subtitle: 'Pwograme pou 5 segond',
               onPressed: _showScheduledNotification,
             ),
             const SizedBox(height: 16),
             _buildButton(
               icon: Icons.repeat,
-              title: 'Repeating Notification',
+              title: 'Notifikation Repete',
               subtitle: 'Repete chak minit',
               onPressed: _showRepeatingNotification,
             ),
             const SizedBox(height: 16),
             _buildButton(
               icon: Icons.article,
-              title: 'Big Text Notification',
+              title: 'Notifikasion ak gran tèks',
               subtitle: 'Notifikasyon ak tèks long',
               onPressed: _showBigTextNotification,
             ),
             const SizedBox(height: 16),
             _buildButton(
               icon: Icons.image,
-              title: 'Image Notification',
-              subtitle: 'Notifikasyon ki gen imaj',
+              title: 'Notifikasion ak Imaj',
+              subtitle: 'Notifikasyon ki genyen imaj',
               onPressed: _showImageNotification,
             ),
             const SizedBox(height: 32),
             OutlinedButton.icon(
               onPressed: _cancelAll,
               icon: const Icon(Icons.cancel, color: Colors.red),
-              label: const Text('Kansele Tout Notifikasyon',
+              label: const Text('Anile Tout Notifikasyon yo',
                   style: TextStyle(color: Colors.red)),
               style: OutlinedButton.styleFrom(
                 padding:
